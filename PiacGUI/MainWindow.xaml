@@ -1,0 +1,44 @@
+﻿<Window x:Class="PiacGUI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PiacGUI"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <Button x:Name="importButton" Content="Adatok importálása" Width="150" Margin="0,0,5,0" Click="importButton_Click"/>
+            <Button x:Name="showTableButton" Content="Teljes táblázat" Width="120" Margin="0,0,5,0" Click="showTable_Click"/>
+            <Button x:Name="resetButton" Content="Visszaállítás" Width="100" Margin="0,0,5,0" Click="resetButton_Click"/>
+            <Button x:Name="deleteButton" Content="Kijelölt törlése" Width="120" Margin="0,0,5,0" Click="deleteButton_Click"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="1" Margin="0,0,0,10">
+            <Label Content="Település:" VerticalAlignment="Center"/>
+            <ComboBox x:Name="telepulesCombo" Width="150" Margin="5,0,5,0"/>
+            <Button x:Name="fillTelepulesCombo" Content="Települések betöltése" Width="160" Margin="0,0,5,0" Click="fillTelepulesCombo_Click"/>
+            <Button x:Name="telepulesButton" Content="Szűrés településre" Width="150" Margin="0,0,20,0" Click="telepulesButton_Click"/>
+
+            <Label Content="Piac neve:" VerticalAlignment="Center"/>
+            <TextBox x:Name="nevText" Width="180" Margin="5,0,5,0"/>
+            <Button x:Name="nevButton" Content="Keresés" Width="100" Margin="0,0,10,0" Click="nevButton_Click"/>
+
+            <Button x:Name="tipusButton" Content="Típusonkénti statisztika" Width="180" Click="tipusButton_Click"/>
+        </StackPanel>
+
+        <DataGrid x:Name="resultTable"
+                  Grid.Row="2"
+                  AutoGenerateColumns="True"
+                  IsReadOnly="True"
+                  AlternatingRowBackground="LightGray"
+                  GridLinesVisibility="All"
+                  CanUserAddRows="False"/>
+    </Grid>
+</Window>
